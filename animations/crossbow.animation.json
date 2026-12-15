@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+  	"animation.player.crossbow_hold" : {
+			"loop" : true,
+			"bones" : {
+				"leftarm" : {
+					"rotation" : [ "query.is_swimming ? 0.0 : -93.0 + (variable.is_first_person ? variable.player_x_rotation : query.target_x_rotation) - query.is_sneaking * 27.0 -this", "query.is_swimming ? 0.0 : 42.0 + math.clamp(query.target_y_rotation, -45.0, 5.0) -this", "query.is_sneaking * -15.0" ]
+				},
+				"rightarm" : {
+					"rotation" : [ "query.is_swimming ? 0.0 : -93.0 + (variable.is_first_person ? variable.player_x_rotation : query.target_x_rotation) - query.is_sneaking * 27.0 -this", "query.is_swimming ? 0.0 : math.clamp(query.target_y_rotation, -60.0, 45.0) -this", 0.0 ]
+				}
+			}
+		},
+    "animation.crossbow.wield": {
+      "loop": true,
+      "bones": {
+        "rightitem": {
+          "position": [ "c.is_first_person ? 3.0 : 0.0", "c.is_first_person ? 4.5 : 0.0", "c.is_first_person ? -1.0 : 0.0" ],
+          "rotation": [ "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 5.0 : -3.0", "c.is_first_person ? -2.5 : 3.25" ]
+        }
+      }
+    }
+  }
+}

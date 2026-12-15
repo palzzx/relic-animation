@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.bow.wield": {
+      "loop": true,
+      "bones": {
+        "rightitem": {
+          "rotation": [ "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 0.0 : 0.0" ], 
+          "position" : [0.5,0,0]
+        }
+      }
+    },
+    "animation.item.wield": {
+      "loop": true,
+      "bones": {
+        "rightitem": {
+          "position": [ "c.is_first_person ? 1.0 : 0.0", "c.is_first_person ? 1.0 : 0.0", "c.is_first_person ? 0.0 : 0.0" ],
+          "rotation": [ "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 5.0 : 0.0" ]
+        }
+      }
+    },
+    "animation.item.wield2": {
+      "loop": true,
+      "bones": {
+        "rightitem": {
+          "position": [ "c.is_first_person ? 1.5 : 1.5", "c.is_first_person ? -1.5 : -1.5", "c.is_first_person ? -1.5 : -1.5" ],
+          "rotation": [ "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? -80.0  : -80.0" ], 
+          "scale" : [0.5,0.5,0.5]
+        }
+      }
+    },
+    "animation.item.wield2_off": {
+      "loop": true,
+      "bones": {
+        "leftArm": {
+          "position": [ "c.is_first_person ? -0.5 : -0.5", "c.is_first_person ? -6.5 : -6.5", "c.is_first_person ? -0.5 : -0.5" ],
+          "rotation": [ "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 0.0 : 0.0", "c.is_first_person ? 80.0  : 80.0" ], 
+          "scale" : [0.5,0.5,0.5]
+        }
+      }
+    },
+    "animation.arrow.scale": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "scale" : [0.5,0.5,0.5]
+        }
+      }
+    },
+    "animation.bow.wield_first_person_pull": {
+			"loop": true,
+			"bones": {
+				"leftArm": {
+					"rotation": [0, 20, 0.0],
+					"position": [-14, 2.5, 0]
+				},
+				"rightArm": {
+					"rotation": [1, -5, 5],
+					"position": [7, 3.5, 1]
+				}
+			}
+		}
+  }
+}

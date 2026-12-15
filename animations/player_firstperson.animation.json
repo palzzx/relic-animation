@@ -1,0 +1,415 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.fp.custom_swim": {
+			"loop": true,
+			"animation_length": 1.5,
+			"bones": {
+				"leftArm": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3": {
+							"post": [49, -33, 11],
+							"lerp_mode": "catmullrom"
+						},
+						"0.6": {
+							"post": [84, -15, -17],
+							"lerp_mode": "catmullrom"
+						},
+						"0.9": {
+							"post": [152, -5, -26],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"0.3": {
+							"post": [47, 42, -10],
+							"lerp_mode": "catmullrom"
+						},
+						"0.6": {
+							"post": [79.51042, 14.67951, 9.13636],
+							"lerp_mode": "catmullrom"
+						},
+						"0.9": {
+							"post": [148.08087, 21.72734, 20.34201],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.player.first_person33": {
+			"loop": true,
+			"override_previous_animation": true,
+			"bones": {
+				"root": {
+					"position": [
+						0,
+						"24 - (math.sin(variable.player_x_rotation/3.75)*2)",
+						"27 - (math.sin(variable.player_x_rotation/3.33333)*2)"
+					],
+					"rotation": [
+						"-variable.player_x_rotation",
+						180,
+						0
+					]
+				}
+			}
+		},
+		"animation.player.first_person": {
+			"animation_length": 6.0,
+			"override_previous_animation": false,
+			"loop" : true,
+			"anim_time_update": "query.is_gliding ? 5.99 : (query.is_swimming ? 5.99 : ((90 - variable.player_x_rotation)/30))",
+			"bones": {
+				"root": {
+					"rotation": {
+						"0.0": {
+							"post": [-90, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"6.0": {
+							"post": [90, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 22, 27],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": [0, 6.5, 18.5],
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5": {
+							"post": [0, 6.5, -18.84],
+							"lerp_mode": "catmullrom"
+						},
+						"6.0": {
+							"post": [0, 22.0, -27.0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.armor.first_person": {
+			"animation_length": 6.0,
+			"override_previous_animation": false,
+			"loop" : true,
+			"anim_time_update": "c.is_swimming ? 5.99 : ((90 - c.player_x_rotation)/30)",
+			"bones": {
+				"main": {
+					"rotation": {
+						"0.0": {
+							"post": [-90, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"6.0": {
+							"post": [90, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					},
+					"position": {
+						"0.0": {
+							"post": [0, 22, 27],
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": [0, 6.5, 18.5],
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"4.5": {
+							"post": [0, 6.5, -18.84],
+							"lerp_mode": "catmullrom"
+						},
+						"6.0": {
+							"post": [0, 22.0, -27.0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.player.first_person.base_pose": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, 0.0, 0.0],
+					"position": ["(query.body_y_rotation/30) * (variable.player_y_rotation)", 0, 0] 
+				}
+			}
+		},
+		"animation.player.first_person.breathing_bob": {
+			"loop": true,
+			"animation_length": 2,
+			"bones": {
+				"rightitem": {
+					"rotation": {
+						"0.0": {
+							"post": [-118.95998, -3.53329, 44.89078],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [-124.98658, -7.43489, 32.36759],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [-118.95998, -3.53329, 44.89078],
+							"lerp_mode": "catmullrom"
+						}
+					},
+					"position": {
+						"0.0": {
+							"post": [-10.2, -2.7, -3.5],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [-10.2, -2.7, -3.5],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"root": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 177.5, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [0, 177.5, 0],
+							"lerp_mode": "catmullrom"
+						}
+					},
+					"position": {
+						"0.0": {
+							"post": [1.5, 3, 3.5],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [1.5, 3, 3.5],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.player.first_person.empty_hand": {
+			"loop": true,
+			"animation_length": 2,
+			"anim_time_update": "(90 - v.player_x_rotation)/90",
+			"bones": {
+				"leftArm": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"rightArm": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [0, 0, 0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"root": {
+					"rotation": {
+						"0.0": {
+							"post": [0, 180, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [0, 180, 0],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [0, 180, 0],
+							"lerp_mode": "catmullrom"
+						}
+					},
+					"position": {
+						"0.0": {
+							"post": [0, -0.35, 2.5],
+							"lerp_mode": "catmullrom"
+						},
+						"1.0": {
+							"post": [0, 0, 0.25],
+							"lerp_mode": "catmullrom"
+						},
+						"2.0": {
+							"post": [0, 0.35, -2.0],
+							"lerp_mode": "catmullrom"
+						}
+					}
+				}
+			}
+		},
+		"animation.player.first_person.map_hold": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"position": [
+						0,
+						0,
+						0
+					],
+					"rotation": [-40, 0, 30],
+					"scale": [0, 0, 0]
+				},
+				"rightarm": {
+					"position": [
+						"variable.is_vertical_splitscreen * 1.75",
+						"-variable.map_angle * 8.0 + variable.is_vertical_splitscreen * 0.5 - variable.short_arm_offset_right",
+						"-variable.map_angle * 8.0 + variable.short_arm_offset_right"
+					],
+					"rotation": [-40, -20, -155],
+					"scale": [0, 0, 0] 
+				}
+			}
+		},
+		"animation.player.first_person.map_hold_attack": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"position": [
+						"math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0) * -10.75",
+						"math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 3.75 - variable.first_person_rotation_factor * variable.attack_time * 1.25 + variable.short_arm_offset_left",
+						"math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 5.75"
+					],
+					"rotation": ["variable.map_angle * 90.0", "-15.0 * math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * -100.0)", 0]
+				},
+				"rightarm": {
+					"position": [
+						"math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0) * -6.25",
+						"math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 1.75 + variable.short_arm_offset_right",
+						"math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 5.25"
+					],
+					"rotation": ["variable.map_angle * 90.0", 0, 0]
+				}
+			}
+		},
+		"animation.player.first_person.map_hold_main_hand": {
+			"loop": true,
+			"bones": {
+				"rightarm": {
+					"position": [
+						"14.50 - variable.is_vertical_splitscreen * 0.75",
+						"-8.25 + variable.short_arm_offset_right + math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) * 2.75 - variable.first_person_rotation_factor * variable.attack_time * 3.0 - variable.is_horizontal_splitscreen",
+						"11.5 + math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 3.5 + variable.is_horizontal_splitscreen * 3.5"
+					],
+					"rotation": [195, 182.5, -5],
+					"scale": [0.75, 0.75, 0.75]
+				}
+			}
+		},
+		"animation.player.first_person.map_hold_off_hand": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"position": [
+						"-14.50 + variable.is_horizontal_splitscreen * 2.0 + variable.is_vertical_splitscreen * 8.7",
+						"-8.250 + variable.short_arm_offset_left",
+						"11.50 + variable.is_horizontal_splitscreen * 0.5"
+					],
+					"rotation": [195, 182.5, 2.5],
+					"scale": [0.75, 0.75, 0.75]
+				}
+			}
+		},
+		"animation.player.first_person.swap_item": {
+			"loop": true,
+			"bones": {
+				"leftarm": {
+					"position": [0, 0, 0]
+				},
+				"rightarm": {
+					"position": [0, 0, 0]
+				}
+			}
+		},
+		"animation.player.first_person.vr_attack_rotation": {
+			"loop": true,
+			"bones": {
+				"rightarm": {
+					"position": [
+						"5.0 * math.sin(variable.first_person_rotation_factor * variable.attack_time * 112.0)",
+						"(math.sin(variable.first_person_rotation_factor * (1.0 - variable.attack_time) * (1.0 - variable.attack_time) * 200.0) - 0.8) * 8.75 + 5.0",
+						"math.sin(variable.first_person_rotation_factor * variable.attack_time * 120.0) * 15.0"
+					],
+					"rotation": [
+						"30.7 * math.sin(variable.first_person_rotation_factor * variable.attack_time * -180.0 - 45.0) * 1.5",
+						0,
+						"21.8 * math.sin(variable.first_person_rotation_factor * variable.attack_time * 200.0 + 30.0) * 1.25"
+					]
+				}
+			}
+		},
+		"animation.player.first_person.walk": {
+			"loop": true,
+			"bones": {
+				"rightarm": {
+					"position": [0, 0, 0]
+				},
+				"leftarm": {
+					"position": [0, 0, 0]
+				},
+				"rightitem": {
+					"position": [0, 0, 0]
+				}
+			}
+		}
+	}
+}

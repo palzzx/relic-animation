@@ -1,0 +1,136 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+	"animation.custom.look_at_target.default": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.85", "query.target_y_rotation", 0]
+				},
+				"waist": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.is_swimming ? 0.0 : query.target_x_rotation * 0.2", "query.target_y_rotation * 0.3" , "query.target_y_rotation * 0.2"]
+				}
+			}
+		},
+		"animation.custom.head": {
+			"loop": true,
+			"bones": {
+				"body": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": [0, 0, "query.target_y_rotation * 0.1"]
+				},
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.9", "query.target_y_rotation * 0.7", "query.target_y_rotation * 0.2"]
+				}
+			}
+		},
+		"animation.custom.head_2": {
+			"loop": true,
+			"bones": {
+				"body": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": [0, 0, "query.target_y_rotation * 0.1"]
+				},
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * (query.is_sprinting ? 0.3 : 1.0)", "query.target_y_rotation * 0.7", "query.target_y_rotation * 0.2"]
+				}
+			}
+		},
+		"animation.custom.head_illager": {
+			"loop": true,
+			"bones": {
+				"body": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": [0, "query.target_y_rotation * 0.2", 0]
+				},
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 1.0", "query.target_y_rotation * 0.8", 0]
+				}
+			}
+		},
+		"animation.custom.head_zombie": {
+			"loop": true,
+			"bones": {
+				"body": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.3", "query.target_y_rotation * 0.3", "query.target_y_rotation * 0.1"]
+				},
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.8", "query.target_y_rotation * 0.8", "query.target_y_rotation * 0.1"]
+				}
+			}
+		},
+		"animation.custom.head_humanoid": {
+			"loop": true,
+			"bones": {
+				"body": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.3", "query.target_y_rotation * 0.3", 0]
+				},
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.8", "query.target_y_rotation * 0.8", "query.target_y_rotation * 0.05"]
+				}
+			}
+		},
+		"animation.custom.head_humanoid_2": {
+			"loop": true,
+			"bones": {
+				"head": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.8", "query.target_y_rotation * 0.8", "query.target_y_rotation * 0.05"]
+				},
+				"waist": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["query.target_x_rotation * 0.3", "query.target_y_rotation * 0.3", 0]
+				},
+				"leftArm": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["-query.target_x_rotation * 0.3", 0, 0]
+				},
+				"rightArm": {
+				"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": ["-query.target_x_rotation * 0.3", 0, 0]
+				}
+			}
+		}
+	}
+}

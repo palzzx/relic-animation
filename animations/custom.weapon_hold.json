@@ -1,0 +1,55 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+	"animation.player.attack.rotations" : {
+			"loop" : true,
+			"bones" : {
+				"waist" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * -4.5", "variable.attack_body_rot_y", 0.0 ]
+				},
+				"leftarm" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 10.0", 0.0, 0.0 ]
+				},
+					"rightarm" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.0 + math.sin(variable.attack_time * 180)) * 30.0", "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) ? (-40.0 * math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180)) + 30.0 : 0.0)", 0.0 ]
+				}
+			}
+		},
+		"animation.player.attack_sword" : {
+			"loop" : true,
+			"bones" : {
+				"waist" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * -4.5", "variable.attack_body_rot_y", 0.0 ]
+				},
+				"leftarm" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 10.0", 0.0, 0.0 ]
+				},
+				"rightArm": {
+					"rotation": [
+						"10 +(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * -40",
+						7,
+						"33.3933 + (variable.is_first_person ? math.abs(variable.player_x_rotation * 0.3) : math.abs(query.target_x_rotation * 0.3))"
+					]
+				},
+				"rightItem": {
+					"rotation": [57.5, 0, 0],
+					"position": [0, 0, -2]
+				}
+			}
+		},
+		"animation.player.attack_tool" : {
+			"loop" : true,
+			"bones" : {
+				"waist" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * -3.5", "variable.attack_body_rot_y", 0.0 ]
+				},
+				"leftarm" : {
+					"rotation" : [ "-(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * 10.0", 0.0, 0.0 ]
+				},
+				"rightarm": {
+					"rotation": ["(0 + (variable.is_first_person ? variable.player_x_rotation * 0.35 : query.target_x_rotation * 0.35)) +(math.sin((1 - math.pow((1 - variable.attack_time), 4)) * 180) * 1.2 + math.sin(variable.attack_time * 180)) * -47.0", 0, 0]
+				}
+			}
+		} 
+	}
+}

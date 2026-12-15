@@ -1,0 +1,38 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.fireball_trail": {
+			"loop": true,
+			"animation_length": 4,
+			"particle_effects": {
+				"0.0": {
+					"effect": "trail",
+					"locator": "trail2"
+				}
+			}
+		},
+		"animation.glow_squid_trail": {
+			"loop": true,
+			"animation_length": 4,
+			"particle_effects": {
+				"0.0": {
+					"effect": "trail"
+				}
+			}
+		},
+		"animation.dragon_trail": {
+			"loop": true,
+			"animation_length": 4,
+			"particle_effects": {
+				"0.0": {
+					"effect": "trail",
+					"locator": "trail"
+				},
+				"0.01": {
+					"effect": "trail",
+					"locator": "trail2"
+				} 
+			}
+		} 
+	}
+}
