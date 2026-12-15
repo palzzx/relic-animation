@@ -1,0 +1,180 @@
+{
+	"format_version" : "1.10.0",
+	"animation_controllers" : {
+	"controller.animation.player_customwalk_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"walk": "!query.is_sprinting && !query.is_jumping && query.ground_speed>2"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"walk": {
+		"animations": [
+			{"walk_fp": "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !query.has_target && !query.is_sprinting && variable.is_first_person && !query.is_gliding && !query.item_is_charged && !query.is_riding"}
+		],
+		"transitions": [{
+							"default": "(!query.is_sprinting && query.ground_speed<2) || query.is_jumping"
+						 }
+		],
+		"blend_transition": 0.4
+		}
+	}
+}, 
+"controller.animation.player_customtiptoe_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+                          "tiptoe" : "query.ground_speed>0.2 && !query.is_jumping  && query.ground_speed<2 && !query.is_sprinting"
+                           }
+		],
+		"blend_transition": 0.4
+	  },
+	"tiptoe": {
+		"animations": [
+			{"tiptoe_fp" : "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && query.item_remaining_use_duration <= 0.0 && !variable.is_brandishing_spear && !query.has_target && variable.is_first_person && query.is_on_ground && !query.is_sprinting && !query.is_gliding && !query.item_is_charged && query.ground_speed>=0.1 && query.ground_speed<2 && !query.is_riding && variable.swim_amount <= 0.0"}
+		],
+		"transitions": [{
+							"default" : "(!query.is_sprinting && query.ground_speed<0.2) || !query.is_on_ground"
+						 }
+		],
+		"blend_transition": 0.4
+	   }
+	}
+},
+"controller.animation.player_customslow_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+                          "slow" : "query.ground_speed>0 && !query.is_jumping  && query.ground_speed<0.2 && !query.is_sprinting"
+                           }
+		],
+		"blend_transition": 0.4
+	  },
+	"slow": {
+		"animations": [
+			{"slow_fp" : "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !variable.is_brandishing_spear && !query.has_target && variable.is_first_person && query.is_on_ground && !query.is_sprinting && !query.is_gliding && !query.item_is_charged && query.ground_speed<0.2 && !query.is_riding && variable.swim_amount <= 0.0"}
+		],
+		"transitions": [{
+							"default" : "!query.is_sprinting && query.ground_speed<=0"
+						 }
+		],
+		"blend_transition": 0.4
+	   }
+	}
+}, "controller.animation.player_customsprint_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"run": "query.is_sprinting && !query.is_jumping"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"run": {
+		"animations": [
+			{"sprint_fp": "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !query.has_target && variable.is_first_person && !query.is_gliding && !query.item_is_charged && variable.swim_amount <= 0.0"}
+		],
+		"transitions": [{
+							"default": "!query.is_sprinting || query.is_jumping"
+						 }
+		],
+		"blend_transition": 0.4
+	}
+  }
+}, 
+"controller.animation.player_customjump_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"jump": "!query.is_on_ground"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"jump": {
+	"variables": {
+				"idle": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.27": 0.0,
+						"0.0": 1.0
+					}
+				}
+			},
+		"animations": [
+		  {"jump_fp" : "variable.swim_amount <=0.0 && variable.is_first_person"}
+		],
+		"transitions": [{
+							"default": "query.is_on_ground"
+						 }
+		],
+		"blend_transition": 0.2
+	}
+  }
+}, 
+"controller.animation.player_custombow_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"bow": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"bow": {
+		"animations": [
+		  {"bow_fp" : "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)"}
+		],
+		"transitions": [{
+							"default": "variable.item_use_normalized <= 0"
+						 }
+		],
+		"blend_transition": 0.2
+	}
+  }
+}, 
+"controller.animation.player_customsneak_fp": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"sneak": "query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"sneak": {
+		"animations": [
+			{"sneak_fp" : "variable.is_first_person"}
+		],
+		"transitions": [
+						{
+							"default": "!query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.2
+		}
+	}
+}, 
+"controller.animation.throw" : {
+			"initial_state" : "default",
+			"states" : {
+				"default" : {
+				"particle_effects" : [
+						{
+							"effect" : "trail"
+						}
+					]
+				}
+			}
+		} 
+}
+}

@@ -1,0 +1,744 @@
+{
+	"format_version" : "1.10.0",
+	"animation_controllers" : {
+		"controller.animation.player.crossbow" : {
+			"initial_state" : "default",
+			"states" : {
+				"charge" : {
+					"animations" : [ "third_person_crossbow_equipped" ],
+					"transitions" : [
+						{
+							"default" : "query.get_equipped_item_name != 'crossbow' || (query.item_remaining_use_duration <= 0.0 && !query.item_is_charged)"
+						},
+						{
+							"hold" : "query.item_is_charged"
+						}
+					], 
+					"blend_transition": 0.2
+				},
+				"default" : {
+				"animations" : [ "crossbow_recoil" ],
+					"transitions" : [
+						{
+							"hold" : "query.item_is_charged"
+						},
+						{
+							"charge" : "query.item_remaining_use_duration > 0.0"
+						}
+					],
+					"blend_transition": 0.2
+				},
+				"hold" : {
+					"animations" : [ "crossbow_hold" ],
+					"transitions" : [
+						{
+							"default" : "query.get_equipped_item_name != 'crossbow' || (query.item_remaining_use_duration <= 0.0 && !query.item_is_charged)"
+						},
+						{
+							"charge" : "query.item_remaining_use_duration > 0.0"
+						}
+					], 
+					"blend_transition": 0.1
+				}
+			}
+		},
+		"controller.animation.player.first_person_attack" : {
+			"initial_state" : "default",
+			"states" : {
+				"default" : {
+					"transitions" : [
+						{
+							"vr_attack" : "variable.is_using_vr"
+						}
+					]
+				},
+				"vr_attack" : {
+					"animations": [
+						{
+							"first_person_vr_attack_rotation": "variable.is_holding_right <= 0.0"
+						},
+						{
+							"first_person_attack_rotation_item": "variable.is_holding_right > 0.0"
+						}
+					],
+					"transitions" : [
+						{
+							"default" : "!variable.is_using_vr"
+						}
+					]
+				}
+			}
+		},
+"controller.animation.player_custombow": {
+	"initial_state": "default",
+	"states": {
+		"bow": {
+		"animations": [
+							{
+							"third_person_bow_equipped" : "query.get_equipped_item_name == 'bow'"
+						},
+						{
+							"third_person_bow_equipped_legs" : "!query.is_riding && query.get_equipped_item_name == 'bow'"
+						},
+						{
+							"third_person_bow_equipped2" : "query.get_equipped_item_name == 'bow'"
+						} 
+			],
+		"transitions": [{
+							"default": "variable.item_use_normalized <= 0"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"default": {
+		"transitions": [{
+							"bow": "query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)"
+						 }
+		],
+		"blend_transition": 0.1
+		}
+	}
+}, 
+"controller.animation.player_customshield": {
+	"initial_state": "default",
+	"states": {
+		"block": {
+		"animations": [
+							{
+							"shield_block_main_hand" : "query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'"
+						},
+						{
+							"shield_block_main_hand2" : "query.get_equipped_item_name('off_hand') != 'shield' && query.get_equipped_item_name == 'shield'"
+						},
+						{
+							"shield_block_off_hand" : "!query.item_is_charged && query.get_equipped_item_name('off_hand') == 'shield'"
+						},
+						{
+							"shield_block_off_hand2" : "!query.item_is_charged && query.get_equipped_item_name('off_hand') == 'shield'"
+						}
+			],
+		"transitions": [{
+							"default": "!query.blocking"
+						 }
+		],
+		"blend_transition": 0.1
+	  },
+	"default": {
+		"transitions": [{
+							"block": "query.blocking"
+						 }
+		],
+		"blend_transition": 0.1
+		}
+	}
+}, 
+"controller.animation.player_custom_swim_shallow": {
+	"initial_state": "default",
+	"states": {
+		"swim": {
+		"animations": [
+							{"swimming_shallow.arms": "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !(query.is_sneaking && query.get_equipped_item_name == 'shield') && !(query.is_sneaking && query.get_equipped_item_name('off_hand') == 'shield') && !variable.is_brandishing_spear && !query.item_is_charged"},
+							"swimming_shallow.legs"
+			],
+		"transitions": [{
+							"default": "query.is_on_ground || !query.is_in_water || variable.swim_amount > 0.0"
+						 }
+		],
+		"blend_transition": 0.27
+	  },
+	"default": {
+		"transitions": [{
+							"swim": "!query.is_on_ground && query.is_in_water && variable.swim_amount <= 0.0"
+						 }
+		],
+		"blend_transition": 0.27
+		}
+	}
+}, 
+"controller.animation.player_custom_fire": {
+	"initial_state": "default",
+	"states": {
+		"burn": {
+		"animations": [
+							"on.fire"
+			],
+		"transitions": [{
+							"default": "!query.is_on_fire"
+						 }
+		],
+		"blend_transition": 0.27
+	  },
+	"default": {
+		"transitions": [{
+							"burn": "query.is_on_fire"
+						 }
+		],
+		"blend_transition": 0.27
+		}
+	}
+}, 
+"controller.animation.player_custom_swim": {
+	"initial_state": "default",
+	"states": {
+		"swim": {
+		"animations": [
+							"swimming",
+							"swimming.legs"
+			],
+		"transitions": [{
+							"default": "variable.swim_amount <= 0.0"
+						 }
+		],
+		"blend_transition": 0.27
+	  },
+	"default": {
+		"transitions": [{
+							"swim": "variable.swim_amount > 0.0"
+						 }
+		],
+		"blend_transition": 0.27
+		}
+	}
+}, 
+"controller.animation.player_customtrident": {
+	"initial_state": "default",
+	"states": {
+		"trident": {
+		"animations": [
+				{
+							"brandish_spear" : "variable.is_brandishing_spear"
+						},
+						{
+							"brandish_spear_legs" : "!query.is_riding && variable.is_brandishing_spear"
+						},
+						{
+							"brandish_spear2" : "variable.is_brandishing_spear"
+						} 
+			],
+		"transitions": [{
+							"recoil": "!variable.is_brandishing_spear"
+						 }
+		],
+		"blend_transition": 0.1
+	  },
+	"recoil": {
+		"animations": [
+							"trident_recoil"
+			],
+		"transitions": [{
+							"default": "query.all_animations_finished"
+						 }
+		],
+		"blend_transition": 0.1
+	  },
+	"default": {
+		"transitions": [{
+							"trident": "variable.is_brandishing_spear"
+						 }
+		],
+		"blend_transition": 0.1
+		}
+	}
+}, 
+"controller.animation.player_customfall": {
+	"initial_state": "default",
+	"states": {
+		"fall": {
+		"animations": [
+							{"player_fall.arms" : "!query.is_gliding && !query.is_in_water && !query.item_is_charged && !variable.is_brandishing_spear"},
+							{"player_fall.legs" : "!query.is_gliding && !query.is_in_water"}
+			],
+		"transitions": [{
+							"cooldown": "query.vertical_speed > -15 && query.is_on_ground"
+						 },
+						{
+							"default": "query.vertical_speed > -15 && !query.is_on_ground"
+						 } 
+		],
+		"blend_transition": 0.1
+	  },
+	"cooldown": {
+		"animations": [
+							"player_fall.impact"
+			],
+		"transitions": [{
+							"default": "query.all_animations_finished"
+						 }
+		],
+		"blend_transition": 0.05
+	  },
+	"default": {
+		"transitions": [{
+							"fall": "query.vertical_speed < -15"
+						 }
+		],
+		"blend_transition": 0.7
+		}
+	}
+}, 
+"controller.animation.player_customattack": {
+	"initial_state": "default",
+	"states": {
+		"attack": {
+		"animations": [
+		                {
+							"attack.positions" : "!(query.get_equipped_item_name(0, 1) == 'wooden_pickaxe' || query.get_equipped_item_name(0, 1) == 'stone_pickaxe' || query.get_equipped_item_name(0, 1) == 'iron_pickaxe' || query.get_equipped_item_name(0, 1) == 'golden_pickaxe' || query.get_equipped_item_name(0, 1) == 'diamond_pickaxe' || query.get_equipped_item_name(0, 1) == 'netherite_pickaxe' || query.get_equipped_item_name(0, 1) == 'fishing_rod' || query.get_equipped_item_name(0, 1) == 'stick' || query.get_equipped_item_name(0, 1) == 'shears' || query.get_equipped_item_name(0, 1) == 'wooden_sword' || query.get_equipped_item_name(0, 1) == 'stone_sword' || query.get_equipped_item_name(0, 1) == 'iron_sword' || query.get_equipped_item_name(0, 1) == 'golden_sword' || query.get_equipped_item_name(0, 1) == 'diamond_sword' || query.get_equipped_item_name(0, 1) == 'netherite_sword' || query.get_equipped_item_name(0, 1) == 'wooden_axe' || query.get_equipped_item_name(0, 1) == 'stone_axe' || query.get_equipped_item_name(0, 1) == 'iron_axe' || query.get_equipped_item_name(0, 1) == 'golden_axe' || query.get_equipped_item_name(0, 1) == 'diamond_axe' || query.get_equipped_item_name(0, 1) == 'netherite_axe') && variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f"
+						},
+						{
+							"attack.rotations" : "!(query.get_equipped_item_name(0, 1) == 'wooden_pickaxe' || query.get_equipped_item_name(0, 1) == 'stone_pickaxe' || query.get_equipped_item_name(0, 1) == 'iron_pickaxe' || query.get_equipped_item_name(0, 1) == 'golden_pickaxe' || query.get_equipped_item_name(0, 1) == 'diamond_pickaxe' || query.get_equipped_item_name(0, 1) == 'netherite_pickaxe' || query.get_equipped_item_name(0, 1) == 'fishing_rod' || query.get_equipped_item_name(0, 1) == 'stick' || query.get_equipped_item_name(0, 1) == 'shears' || query.get_equipped_item_name(0, 1) == 'wooden_sword' || query.get_equipped_item_name(0, 1) == 'stone_sword' || query.get_equipped_item_name(0, 1) == 'iron_sword' || query.get_equipped_item_name(0, 1) == 'golden_sword' || query.get_equipped_item_name(0, 1) == 'diamond_sword' || query.get_equipped_item_name(0, 1) == 'netherite_sword' || query.get_equipped_item_name(0, 1) == 'wooden_axe' || query.get_equipped_item_name(0, 1) == 'stone_axe' || query.get_equipped_item_name(0, 1) == 'iron_axe' || query.get_equipped_item_name(0, 1) == 'golden_axe' || query.get_equipped_item_name(0, 1) == 'diamond_axe' || query.get_equipped_item_name(0, 1) == 'netherite_axe') && variable.attack_time >= 0.0 && variable.item_use_normalized <= 0.0f"
+						},
+						{
+							"attack.rotations_sword" : "(query.get_equipped_item_name(0, 1) == 'wooden_sword' || query.get_equipped_item_name(0, 1) == 'stone_sword' || query.get_equipped_item_name(0, 1) == 'iron_sword' || query.get_equipped_item_name(0, 1) == 'golden_sword' || query.get_equipped_item_name(0, 1) == 'diamond_sword' || query.get_equipped_item_name(0, 1) == 'netherite_sword') && variable.item_use_normalized <= 0.0f"
+						},
+						{
+							"attack.rotations_tool" : "(query.get_equipped_item_name(0, 1) == 'wooden_pickaxe' || query.get_equipped_item_name(0, 1) == 'stone_pickaxe' || query.get_equipped_item_name(0, 1) == 'iron_pickaxe' || query.get_equipped_item_name(0, 1) == 'golden_pickaxe' || query.get_equipped_item_name(0, 1) == 'diamond_pickaxe' || query.get_equipped_item_name(0, 1) == 'netherite_pickaxe' || query.get_equipped_item_name(0, 1) == 'bow' || query.get_equipped_item_name(0, 1) == 'crossbow' || query.get_equipped_item_name(0, 1) == 'fishing_rod' || query.get_equipped_item_name(0, 1) == 'stick' || query.get_equipped_item_name(0, 1) == 'shears' || query.get_equipped_item_name(0, 1) == 'wooden_axe' || query.get_equipped_item_name(0, 1) == 'stone_axe' || query.get_equipped_item_name(0, 1) == 'iron_axe' || query.get_equipped_item_name(0, 1) == 'golden_axe' || query.get_equipped_item_name(0, 1) == 'diamond_axe' || query.get_equipped_item_name(0, 1) == 'netherite_axe') && variable.item_use_normalized <= 0.0f"
+						}
+			],
+		"transitions": [{
+							"default": "variable.attack_time <= 0"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"default": {
+		"transitions": [{
+							"attack": "variable.attack_time > 0"
+						 }
+		],
+		"blend_transition": 0.2
+		}
+	}
+}, 
+"controller.animation.player_customeat": {
+	"initial_state": "default",
+	"states": {
+		"eat": {
+		"animations": [{
+							"use_item_progress" : "( variable.use_item_interval_progress > 0.0 ) || ( variable.use_item_startup_progress > 0.0 ) && !variable.is_brandishing_spear && !variable.is_holding_spyglass && !variable.is_tooting_goat_horn && !variable.is_using_brush && !query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') && query.get_equipped_item_name != 'crossbow'"},
+                            {"spyglass_using" : "variable.is_holding_spyglass"},
+                            {"brush_using" : "variable.is_using_brush"},
+                            {"goat_horn_using" : "variable.is_tooting_goat_horn"}
+			],
+		"transitions": [{
+							"default": "!query.is_using_item && !variable.is_brandishing_spear"
+						 }
+		],
+		"blend_transition": 0.27
+	  },
+	"default": {
+		"transitions": [{
+							"eat": "query.is_using_item && query.get_equipped_item_name != 'bow' && query.get_equipped_item_name != 'crossbow' && !variable.is_brandishing_spear"
+						 }
+		],
+		"blend_transition": 0.27
+		}
+	}
+}, 
+		"controller.animation.player_customidle": {
+	"initial_state": "moving",
+	"states": {
+		"default": {
+		"variables": {
+				"walk": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.0": 0.0,
+						"0.27": 1.0
+					}
+				},
+				"idle": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.27": 0.0,
+						"0.0": 1.0
+					}
+				}
+			},
+		"animations": [
+				"stationary"
+			],
+		"transitions": [{
+							"moving": "query.ground_speed>=0.3 && !query.is_riding && !query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"moving": {
+		"transitions": [{
+							"default": "query.ground_speed<0.3 && !query.is_riding && !query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.4
+		}
+	}
+}, 
+"controller.animation.player_customidle2": {
+	"initial_state": "moving",
+	"states": {
+		"default": {
+		"on_entry": [
+             "variable.random = math.random_integer(0,1);"
+                        ],
+		"variables": {
+				"walk": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.0": 0.0,
+						"0.27": 1.0
+					}
+				},
+				"idle": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.27": 0.0,
+						"0.0": 1.0
+					}
+				}
+			},
+		"animations": [
+				{"stationary2" : "!variable.is_first_person && variable.random ==0"}, 
+				{"stationary3" : "variable.random ==1"}
+			],
+		"transitions": [{
+							"moving": "query.ground_speed>=0.3 && !query.is_riding && !query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"moving": {
+		"transitions": [{
+							"default": "query.ground_speed<0.3 && !query.is_riding && !query.is_sneaking && query.get_equipped_item_name == 'bow' && query.get_equipped_item_name == 'trident'"
+						 }
+		],
+		"blend_transition": 0.4
+		}
+	}
+}, 
+		"controller.animation.player.first_person_map" : {
+			"initial_state" : "default",
+			"states" : {
+				"default" : {
+					"transitions" : [
+						{
+							"one_hand" : "query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'shield'"
+						},
+						{
+							"two_hand" : "query.get_equipped_item_name('off_hand') != 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield'"
+						}
+					], 
+					"blend_transition": 0.4
+				},
+				"one_hand" : {
+					"animations" : [
+						{
+							"first_person_map_hold_main_hand" : "query.get_equipped_item_name(0, 1) == 'filled_map'"
+						},
+						{
+							"first_person_map_hold_off_hand" : "query.get_equipped_item_name('off_hand') == 'filled_map' && (query.get_equipped_item_name == 'bow' ? !(variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0) : 1.0)"
+						}
+					],
+					"transitions" : [
+						{
+							"default" : "query.get_equipped_item_name(0, 1) != 'filled_map' && query.get_equipped_item_name('off_hand') != 'filled_map'"
+						},
+						{
+							"two_hand" : "query.get_equipped_item_name('off_hand') != 'filled_map' && query.get_equipped_item_name('off_hand') != 'shield'"
+						}
+					], 
+					"blend_transition": 0.4
+				},
+				"two_hand" : {
+					"animations" : [ "first_person_map_hold", "first_person_map_hold_attack" ],
+					"transitions" : [
+						{
+							"default" : "query.get_equipped_item_name(0, 1) != 'filled_map' && query.get_equipped_item_name('off_hand') != 'filled_map'"
+						},
+						{
+							"one_hand" : "query.get_equipped_item_name('off_hand') == 'filled_map' || query.get_equipped_item_name('off_hand') == 'shield'"
+						}
+					], 
+					"blend_transition": 0.4
+				}
+			}
+		},
+		"controller.animation.player_customwalk": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"variables": {
+				"walk": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.0": 0.0,
+						"0.27": 1.0
+					}
+				},
+				"idle": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.27": 0.0,
+						"0.0": 1.0
+					}
+				}
+			}, 
+		"transitions": [{
+							"walk": "query.vertical_speed > -15 && !query.is_sprinting && query.ground_speed > 0.05"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"walk": {
+	"variables": {
+				"walk": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.0": 0.0,
+						"0.27": 1.0
+					}
+				},
+				"idle": {
+					"input": "query.modified_move_speed",
+					"remap_curve": {
+						"0.27": 0.0,
+						"0.0": 1.0
+					}
+				}
+			},
+		"animations": [
+			{"move.arms": "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !(query.is_sneaking && query.get_equipped_item_name == 'shield') && !(query.is_sneaking && query.get_equipped_item_name('off_hand') == 'shield') && !variable.is_brandishing_spear && !query.item_is_charged && !query.has_target && !query.is_sprinting && !query.is_gliding && !query.is_riding"}, 
+			{"move.legs": "!(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !variable.is_brandishing_spear && !query.is_sprinting && !query.is_gliding && !query.is_riding"},
+			{"move.legs_bow": "(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !query.is_sprinting && !query.is_gliding && !query.is_riding"},
+			{"move.legs_trident": "variable.is_brandishing_spear && !query.is_sprinting && !query.is_gliding && !query.is_riding"}
+		],
+		"transitions": [{
+							"default": "(!query.is_sprinting && query.ground_speed <= 0.05)"
+						 }
+		],
+		"blend_transition": 0.25
+		}
+	}
+}, 
+"controller.animation.player_customsprint": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"run": "query.is_sprinting && query.vertical_speed > -15"
+						 }
+		],
+		"blend_transition": 0.4
+	  },
+	"run": {
+		"animations": [
+			{"sprint.arms": "!variable.is_brandishing_spear && !(query.get_equipped_item_name == 'bow' && (variable.item_use_normalized > 0 && variable.item_use_normalized < 1.0)) && !query.blocking && !query.item_is_charged && !query.has_target && !query.is_gliding && variable.swim_amount <= 0.0"}, 
+			{"sprint.legs" : "!query.is_gliding && variable.swim_amount <= 0.0 && !query.is_riding"}
+		],
+		"transitions": [{
+							"default": "!query.is_sprinting"
+						 }
+		],
+		"blend_transition": 0.25
+	}
+  }
+}, 
+"controller.animation.player_customjump": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"jump": "!query.is_on_ground && query.vertical_speed > -15"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"default2": {
+		"transitions": [{
+							"jump2": "!query.is_on_ground && query.vertical_speed > -15"
+						 }
+		],
+		"blend_transition": 0.2
+	  },
+	"jump": {
+		"animations": [
+		{"jump" : "query.get_equipped_item_name != 'bow' && !variable.is_brandishing_spear && variable.swim_amount <=0.0"} 
+		],
+		"transitions": [{
+							"bounce": "query.is_on_ground"
+						 }
+		],
+		"blend_transition": 0.2
+	},
+	"jump2": {
+		"animations": [
+		{"jump" : "query.get_equipped_item_name != 'bow' && !variable.is_brandishing_spear && variable.swim_amount <=0.0"} 
+		],
+		"transitions": [{
+							"bounce2": "query.is_on_ground"
+						 }
+		],
+		"blend_transition": 0.2
+	},
+	"bounce": {
+		"animations": [
+		"jump_bounce"
+		],
+		"transitions": [{
+							"default2": "query.all_animations_finished"
+						 },
+						{
+							"jump2": "!query.is_on_ground && query.vertical_speed > -15"
+						 }
+		],
+		"blend_transition": 0.1
+	},
+	"bounce2": {
+		"animations": [
+		"jump_bounce"
+		],
+		"transitions": [{
+							"default": "query.all_animations_finished"
+						 },
+						{
+							"jump": "!query.is_on_ground && query.vertical_speed > -15"
+						 }
+		],
+		"blend_transition": 0.1
+	} 
+  }
+}, 
+"controller.animation.player_customsneak": {
+	"initial_state": "default",
+	"states": {
+		"default": {
+		"transitions": [{
+							"sneak": "query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.3
+	  },
+	"sneak": {
+		"animations": [
+			"sneak"
+		],
+		"transitions": [
+						{
+							"default": "!query.is_sneaking"
+						 }
+		],
+		"blend_transition": 0.3
+		}
+	}
+},
+		"controller.animation.player.root" : {
+			"initial_state" : "first_person",
+			"states" : {
+				"first_person" : {
+					"animations" : [
+					"fp",
+					{
+							"riding.arms" : "query.is_riding"
+						},
+						{
+							"riding.legs" : "query.is_riding"
+						},
+						"first_person_swap_item",
+						"first_person_base_pose",
+						{
+							"first_person_map_controller" : "(query.get_equipped_item_name(0, 1) == 'filled_map' || query.get_equipped_item_name('off_hand') == 'filled_map')"
+						},
+						{
+							"hold_fp" : "query.item_remaining_use_duration <= 0.0 && (query.get_equipped_item_name(0, 1) == 'bow' || query.get_equipped_item_name(0, 1) == 'crossbow' || query.get_equipped_item_name(0, 1) == 'fishing_rod' || query.get_equipped_item_name(0, 1) == 'stick' || query.get_equipped_item_name(0, 1) == 'shears' || query.get_equipped_item_name(0, 1) == 'wooden_sword' || query.get_equipped_item_name(0, 1) == 'stone_sword' || query.get_equipped_item_name(0, 1) == 'iron_sword' || query.get_equipped_item_name(0, 1) == 'golden_sword' || query.get_equipped_item_name(0, 1) == 'diamond_sword' || query.get_equipped_item_name(0, 1) == 'netherite_sword' || query.get_equipped_item_name(0, 1) == 'wooden_axe' || query.get_equipped_item_name(0, 1) == 'stone_axe' || query.get_equipped_item_name(0, 1) == 'iron_axe' || query.get_equipped_item_name(0, 1) == 'golden_axe' || query.get_equipped_item_name(0, 1) == 'diamond_axe' || query.get_equipped_item_name(0, 1) == 'netherite_axe') && variable.swim_amount <= 0.0"
+						},
+						{
+							"crossbow_controller" : "query.get_equipped_item_name == 'crossbow'"
+						},
+						{
+							"first_person_attack_controller": "(variable.attack_time > 0.0f && variable.item_use_normalized <= 0.0f) && query.get_equipped_item_name != 'filled_map'"
+						 },
+							"first_person_empty_hand"
+					],
+					"transitions" : [
+						{
+							"paperdoll" : "variable.is_paperdoll"
+						},
+						{
+							"map_player" : "variable.map_face_icon"
+						},
+						{
+							"third_person" : "!variable.is_first_person"
+						}
+					]
+				},
+				"map_player" : {
+					"transitions" : [
+						{
+							"paperdoll" : "variable.is_paperdoll"
+						},
+						{
+							"first_person" : "variable.is_first_person"
+						},
+						{
+							"third_person" : "!variable.map_face_icon && !variable.is_first_person"
+						}
+					]
+				},
+				"paperdoll" : {
+					"animations" : [ "humanoid_base_pose", "look_at_target_ui", "move.arms", "move.legs", "cape" ],
+					"transitions" : [
+						{
+							"first_person" : "!variable.is_paperdoll && variable.is_first_person"
+						},
+						{
+							"map_player" : "variable.map_face_icon"
+						},
+						{
+							"third_person" : "!variable.is_paperdoll && !variable.is_first_person"
+						}
+					]
+				},
+				"third_person" : {
+					"animations" : [
+								{
+							"holding_brush": "query.get_equipped_item_name == 'brush'"
+						},
+						{
+							"look_at_target" : "!query.is_sleeping && !query.is_swimming"
+						},
+						"cape",
+						{
+							"riding.arms" : "query.is_riding"
+						},
+						{
+							"riding.legs" : "query.is_riding"
+						},
+						"holding",
+						{
+							"charging" : "query.is_charging"
+						},
+						"bob",
+						{
+							"damage_nearby_mobs" : "variable.damage_nearby_mobs"
+						},
+						{
+							"sleeping" : "query.is_sleeping && query.is_alive"
+						},
+						{
+							"crossbow_controller" : "query.get_equipped_item_name == 'crossbow'"
+						}
+					],
+					"transitions" : [
+						{
+							"paperdoll" : "variable.is_paperdoll"
+						},
+						{
+							"first_person" : "variable.is_first_person"
+						},
+						{
+							"map_player" : "variable.map_face_icon"
+						}
+					]
+				}
+			}
+		}
+	}
+}
